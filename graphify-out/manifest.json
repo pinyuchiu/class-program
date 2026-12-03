@@ -1,0 +1,50 @@
+{
+  "sw.js": {
+    "mtime": 1796236866.588986,
+    "seen": 1796298048.2453854,
+    "ast_hash": "f8ea7fc481dcb6bfea747051c8eb3cbc",
+    "semantic_hash": ""
+  },
+  "gas/README.md": {
+    "mtime": 1796236866.5888338,
+    "seen": 1796298048.2453918,
+    "ast_hash": "ea9dc82a764043ea623e38baf8a54a81",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796236866.588986,
+    "seen": 1796298048.2453947,
+    "ast_hash": "f76f9ace36c6f9373cf8d8f4d3b15d30",
+    "semantic_hash": ""
+  },
+  "icons/apple-touch-icon.png": {
+    "mtime": 1796236866.5888338,
+    "seen": 1796298048.2453961,
+    "ast_hash": "6c42634eb7c0064dc64450bcf2a47645",
+    "semantic_hash": ""
+  },
+  "icons/favicon-32.png": {
+    "mtime": 1796236866.588986,
+    "seen": 1796298048.2453978,
+    "ast_hash": "f3f8b8988543fbae10016ba0b9405535",
+    "semantic_hash": ""
+  },
+  "icons/icon-192.png": {
+    "mtime": 1796236866.588986,
+    "seen": 1796298048.2453985,
+    "ast_hash": "9cb7ea76b89f7f36d11b860825ebf7a1",
+    "semantic_hash": ""
+  },
+  "icons/icon-512.png": {
+    "mtime": 1796236866.588986,
+    "seen": 1796298048.2453997,
+    "ast_hash": "c1b7d308254b0c9870751e252e67eeb7",
+    "semantic_hash": ""
+  },
+  "icons/maskable-512.png": {
+    "mtime": 1796236866.588986,
+    "seen": 1796298048.2454007,
+    "ast_hash": "8639417815034debeb14dfca9c83cddd",
+    "semantic_hash": ""
+  }
+}

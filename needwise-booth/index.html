@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NeedWise 擺攤設計</title>
-<meta name="claude:search" content="NeedWise 產品展示擺攤的小組討論文件，用卡片和圖解整理產品核心、敘事主軸、六個亮點、18 分鐘流程、體驗設計和攤位配置圖。體驗區有一個手機群組訊息轟炸的示意。類似活動企劃書或展場規劃簡報。">
+<meta name="claude:search" content="NeedWise 產品展示擺攤的小組討論文件，用卡片和圖解整理產品核心、標語、五個亮點與三層架構、18 分鐘流程、三段式體驗設計和攤位配置圖。體驗區有案例紙本、與一般 AI 的左右對照表和 LINE 群組追問示意。類似活動企劃書或展場規劃簡報。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -65,12 +65,33 @@ p{margin:0 0 10px}
 .exp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 .exp .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 #exp .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.phone{background:#8fb0c9;border:8px solid #1b2422;border-radius:28px;overflow:hidden;height:440px;position:relative}
+.phone{background:#8fb0c9;border:8px solid #1b2422;border-radius:28px;overflow:hidden;position:relative}
 .ph-top{background:#1b2422;color:#fff;font-size:13px;padding:6px 12px 10px;text-align:center}
 #chat{display:flex;flex-direction:column;gap:6px;padding:10px}
 .m{max-width:80%;font-size:13px;line-height:1.35;padding:6px 10px;border-radius:14px;background:#fff;color:#14201d;align-self:flex-start}
-.m.s{background:#8de055;align-self:flex-end}
-@media(max-width:700px){.exp .steps,#exp .grid3{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:minmax(0,1fr)}.phone{max-width:300px;margin:0 auto;height:400px}}
+.m.n{background:#8de055;align-self:flex-end;font-weight:400}
+.seg{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.seg-h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.sn{width:40px;height:40px;border-radius:50%;background:var(--tl);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;flex:none}
+.seg-h p{margin:0}
+.papers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.pp{background:#fffdf5;color:#14201d;border:1px solid #e4dcc0;border-radius:4px;padding:12px;font-size:14px;box-shadow:2px 3px 0 #0000001a;min-height:130px}
+.pp:nth-child(odd){transform:rotate(-1.2deg)}.pp:nth-child(even){transform:rotate(1deg)}
+.pp b{display:block;margin-bottom:6px}
+.cmp td,.cmp th{font-size:15px}
+.cmp tbody th{color:var(--ink);font-weight:700;white-space:nowrap}
+.cmp td:last-child{background:var(--tlsoft)}
+.cmp td b{color:var(--tl)}
+.layers{display:grid;gap:6px;margin:12px 0}
+.ly{border-radius:10px;padding:10px 14px;display:grid;gap:2px}
+.ly span{font-size:14px}
+.ly em{font-style:normal;font-size:14px;font-weight:700}
+.l1{background:#14201d;color:#fff}
+.l2{background:var(--bg);border:2px solid var(--ink)}
+.l3{background:#c2185b;color:#fff}
+.l3 em{background:#ffd84a;color:#14201d;border-radius:6px;padding:2px 8px;justify-self:start}
+@media(max-width:900px){.papers{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:700px){.exp .steps,#exp .grid3{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:minmax(0,1fr)}.phone{max-width:300px;margin:0 auto}}
 .steps .card{counter-increment:s}
 .steps h3::before{content:"第" counter(s) "階段｜";color:var(--tl)}
 .who{font-size:13px;color:var(--mut);margin-top:6px}
@@ -117,6 +138,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <section class="band" id="product"><div class="in">
 <h2>產品核心：把零散的客戶對話，變成能報價的需求</h2>
 <p class="lead">業務跟客戶談完，NeedWise 會整理出報價需要的資訊，指出缺漏和前後矛盾，產生追問，最後產出報價單和會後報告。</p>
+<p class="note" style="margin:-12px 0 18px">介紹影片用的 5 步驟（收對話 → 對模板 → 抓問題 → 排追問 → 出結果）是同一件事的操作版：01 對應收對話，02 對應對模板和抓問題，03 對應排追問，04 對應出結果。</p>
 <div style="max-width:760px;margin:0 auto">
 <div class="card"><span class="tag">01｜資訊接收 Input</span><h3>接收非結構化的資訊</h3>
 <div class="chips"><span>LINE 對話</span><span>會議錄音</span><span>文字與文件</span></div></div>
@@ -142,14 +164,21 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <div class="arrow">↓</div>
 <div class="card"><span class="tag">After</span><b>可執行、可追蹤的企業需求</b><span class="tag">降低溝通成本・標準化專業判斷・推進業務流程</span></div>
 </div>
-<div class="card" style="margin-top:18px;max-width:640px;margin-inline:auto"><span class="decide">待決定</span> <b>企業離開時要記住的一句話</b>
-<div class="rec"><b>建議：</b>「業務跟客戶聊完，缺什麼、哪裡矛盾、要追問什麼，NeedWise 都幫你整理好。」</div></div>
+<div class="card key" style="margin-top:18px;max-width:640px;margin-inline:auto;text-align:center"><span class="tag">標語（跟介紹影片一致）</span><b style="display:block;font-size:24px">接住需求，給它形狀。</b><span class="tag">影片結尾：讓每個需求，都有形狀。</span></div>
 </div></section>
 
 <section class="band" id="highlights"><div class="in">
-<h2>六個亮點：前五個是產品本身，第六個是導入服務</h2>
+<h2>五個亮點：最後一個是能延伸到各產業的架構</h2>
 <p class="lead">體驗站只有 7 分鐘，Demo 只放最有感的三個。其他亮點在簡報帶過，或交流時看企業問什麼再講。</p>
 <div class="hl" id="hl"></div>
+<div class="card" style="margin-top:14px"><span class="n">05</span><h3>一套通用架構，每家公司的規則直接疊上去</h3><p>跟介紹影片一樣分三層。物流只是第一個產業模板，換模板就能用在其他產業；每家公司的規則再疊在最上層。</p>
+<div class="layers">
+<div class="ly l3"><b>公司規則（客製化）</b><span>A 公司＋保溫需求・B 公司＋冷鏈溫度・C 公司＋指定船公司</span><em>顧問服務：派顧問到企業，協助把 SOP 整理成這一層的規則</em></div>
+<div class="ly l2"><b>產業模板：物流</b><span>14 個欄位・完成條件・物流知識・材積計算</span></div>
+<div class="ly l1"><b>通用規則</b><span>所有產業共用：五種狀態・原文依據・矛盾判斷・追問順序</span></div>
+</div>
+<div class="stars">展示價值 <i>★★★★☆</i>　商業價值 <i>★★★★★</i></div><span class="use u2">簡報＋交流時講</span>
+<p class="note" style="margin-top:8px">其他產業還要建規則和驗證，不能說所有產業都已經適用。顧問是導入服務，不是現成的產品功能。</p></div>
 </div></section>
 
 <section class="band alt" id="flow"><div class="in">
@@ -160,18 +189,24 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div></section>
 
 <section class="band" id="exp"><div class="in">
-<h2>體驗設計：先讓企業被訊息淹沒，再讓 NeedWise 救場</h2>
-<p class="lead">光看一段整理好的對話，感受不到痛。要讓企業親自當一次業務：手機一直跳訊息，同時要填報價單。被煩到之後再看 NeedWise，對比才會強烈。</p>
+<h2>體驗設計：痛點、差別、實際使用，三段各講一件事</h2>
+<p class="lead">企業不用做任務。他們翻紙、看對照、看我們的組員演一次業務和客戶，就能理解這個產品。案例沿用介紹影片：機器零件，台灣運到洛杉磯。</p>
+
+<div class="seg"><div class="seg-h"><span class="sn">1</span><div><h3>痛點真的存在</h3><p class="tag">約 1 分鐘｜體驗站桌上</p></div></div>
+<p>桌上放 5 張紙，都是同一筆需求，資訊散在不同地方，而且前後矛盾。企業隨手翻就好，引導員問一句：「客戶到底要幾箱？要送到門還是只到港？」</p>
+<div class="papers" id="papers"></div></div>
+
+<div class="seg"><div class="seg-h"><span class="sn">2</span><div><h3>跟一般 AI 有什麼不同</h3><p class="tag">約 1 分鐘｜對照卡或螢幕</p></div></div>
+<p>把影片的比較表和「要一張張截圖」的麻煩合成一張左右對照表。</p>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th>直接問 ChatGPT、Claude</th><th>NeedWise</th></tr></thead><tbody id="cmp"></tbody></table></div></div>
+
+<div class="seg"><div class="seg-h"><span class="sn">3</span><div><h3>實際怎麼用</h3><p class="tag">約 5 分鐘｜體驗站電腦＋兩支手機</p></div></div>
 <div class="exp">
-<div class="phone" aria-label="LINE 群組訊息示意"><div class="ph-top">客戶群組（23 則未讀）</div><div id="chat"></div></div>
+<div class="phone" aria-label="LINE 群組追問示意"><div class="ph-top">機器零件 詢價群組</div><div id="chat"></div></div>
 <div class="steps" id="steps"></div>
-</div>
-<div class="grid3" style="margin-top:18px">
-<div class="card" style="grid-column:1/-1"><span class="decide">待決定</span> 訊息轟炸要用哪種做法：A. 做一個會自動跳訊息的網頁（最穩，可以控制節奏）；B. 組員用另一支手機在真的 LINE 群組連續傳（最真實，但要有人負責傳）。<div class="rec"><b>建議：</b>A。每輪都一樣，引導員也能專心陪企業。</div></div>
-<div class="card"><h3>標準體驗</h3><p>用預設案例快速走完核心功能。大部分企業走這條路線。</p></div>
-<div class="card"><h3>自由體驗</h3><p>企業自己輸入需求，測試產品能力。</p></div>
-<div class="card"><h3>跨產業交流</h3><p>不是物流業的企業，用另一組跨產業案例，討論換模板後怎麼用。</p></div>
-</div>
+</div></div>
+
+<div class="card" style="margin-top:16px"><span class="decide">待設計</span> <b>案例細節</b><p style="margin-top:6px">5 張紙的實際內容、第一次對話的逐字稿、第二次追問的 LINE 劇本，都要跟介紹影片的數字一致（20／25 箱、DDP／只到港、50×40×30 公分、12 公斤）。還要確認展示模板帶入這段對話後，分析結果跟影片一樣。</p></div>
 </div></section>
 
 <section class="band alt" id="booth"><div class="in">
@@ -205,8 +240,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <p class="note" style="margin:6px 4px 0">示意圖，非實際比例。要依教室走道和插座位置調整，空間不夠時可改成 L 型。</p></div>
 <div class="zones">
 <div class="card zone"><b>A｜簡報區</b><p>主螢幕播簡報和介紹影片。前 10 分鐘大家都在這裡。</p></div>
-<div class="card zone"><b>B、C｜體驗站</b><p>各一台電腦、一支跳訊息用的手機、紙本報價單和計時器。一家企業一站，引導員在這裡 Demo、陪企業操作，交流也在這裡進行。</p></div>
-<div class="card zone"><span class="decide">待決定</span><p style="margin-top:6px">ChatGPT 原本的版本是一個體驗區加一個交流區。改成兩個體驗站的原因：企業通常邊操作邊問，交流不需要另外一張桌子。</p></div>
+<div class="card zone"><b>B、C｜體驗站</b><p>各一台電腦、兩支手機（組員扮演業務和客戶）、5 張案例紙本和一張對照卡。一家企業一站，交流也在這裡進行。</p></div>
 </div>
 </div>
 </div></section>
@@ -217,21 +251,23 @@ const $=id=>document.getElementById(id);
 const st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const HL=[
 ['將企業 SOP 轉化為 AI 的判斷標準','企業自行定義檢核欄位、完成條件和追問內容，也能從既有 SOP 文件產生模板草稿。AI 配合企業的標準，而不是企業配合 AI。',5,5,2],
-['不只是生成式 AI，而是 AI 加規則引擎','程式驗證 AI 輸出、檢查矛盾、核對原文，數字試算交給程式算。企業要的是可控、可靠、可追溯。',5,5,1],
+['不只是生成式 AI，而是 AI 加規則引擎','程式驗證 AI 輸出、檢查矛盾、核對原文，材積和重量交給程式算。每次問都是同一套標準。',5,5,1],
 ['從分析到行動的完整閉環','發現缺漏 → 生成追問 → 取得客戶回覆 → 重新分析 → 更新狀態。整個循環都在案件裡完成。',5,5,1],
-['融入企業既有的工作方式','LINE 群組記錄、結果私訊、會議錄音、文字與文件，後續對話接續原案件。不用改變溝通習慣。',5,4,1],
-['跨產業延展的底層架構','產業規則、追問分類、Prompt 都已經移到模板。但其他產業還要建規則和驗證，不能說所有產業都適用。',4,5,2],
-['顧問協助建立邏輯包','企業的 SOP 和判斷規則不一定能自己整理成模板。我們可以派顧問到企業，協助把業務邏輯整理成產業邏輯包。這是導入服務，不是現成的產品功能，講的時候要說清楚。',3,5,2]];
-const U={1:['體驗站 Demo','u1'],2:['簡報＋交流時講','u2'],3:['被問到再講','u3']};
+['融入企業既有的工作方式','LINE 群組記錄、結果私訊、會議錄音、文字與文件，後續對話接續原案件。不用改變溝通習慣。',5,4,1]];
+const U={1:['體驗站展示','u1'],2:['簡報＋交流時講','u2'],3:['被問到再講','u3']};
 $('hl').innerHTML=HL.map((h,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p><div class="stars">展示價值 <i>${st(h[2])}</i>　商業價值 <i>${st(h[3])}</i></div><span class="use ${U[h[4]][1]}">${U[h[4]][0]}</span></div>`).join('');
 
-const RUN=[[0,10,'簡報：團隊與產品介紹','#0e7c6b'],[10,17,'體驗站：感受痛點 → Demo → 動手 → 交流','#d08a00'],[17,18,'收尾','#5b6b67']];
+const RUN=[[0,10,'簡報：團隊、產品、影片','#0e7c6b'],[10,12,'痛點＋差別','#b0591f'],[12,17,'實際使用：模板分析＋LINE 追問','#d08a00'],[17,18,'收尾','#5b6b67']];
 $('run').innerHTML=RUN.map(r=>`<div style="flex:${r[1]-r[0]};background:${r[3]}">${r[2]}<small>${r[0]}–${r[1]} 分</small></div>`).join('');
-const TL=[['00–10','簡報','組員介紹（規定的前 5 分鐘內完成），接著講痛點、NeedWise 怎麼解決、六個亮點。全程用同一條敘事主軸。'],['10–12','體驗站：訊息轟炸','企業分到 B、C 站，先親身感受一堆訊息的煩人感（見下方體驗設計）。'],['12–14','體驗站：NeedWise 登場','同一段對話交給 NeedWise，引導員現場 Demo。'],['14–17','體驗站：動手與交流','企業扮演客戶補資訊，看案件更新；邊操作邊聊企業自己的情境。'],['17–18','收尾','給 QR Code 和一頁簡介，重置展示環境。']];
+const TL=[['00–10','簡報','組員介紹（規定的前 5 分鐘內完成），播介紹影片，講亮點和三層架構。'],['10–11','體驗站：痛點','翻桌上 5 張紙，看到同一筆需求散在各處、前後矛盾。'],['11–12','體驗站：跟 AI 的差別','看左右對照表，對照剛剛那疊紙。'],['12–17','體驗站：實際使用','第一次對話帶入模板做文字分析；第二次在 LINE 群組現場追問與回覆，組員扮演業務和客戶。邊看邊聊。'],['17–18','收尾','給 QR Code 和一頁簡介，重置展示環境。']];
 $('tl').innerHTML=TL.map(t=>`<div class="row"><span class="t">${t[0]}</span><div><b>${t[1]}</b>　${t[2]}</div></div>`).join('');
 
-const STEPS=[['訊息轟炸（約 90 秒）','體驗站手機上的假 LINE 群組開始連續跳訊息：客戶分好幾次講、中途改口、丟貼圖、插入不相關的閒聊，還有「對了」補充。','手機＋計時器'],['限時填報價單','同時給企業一張紙本報價單，要他們在訊息跳完前填好件數、材積、貿易條件、目的地、交期。大多數人會漏，或沒發現前後矛盾。','紙本報價單'],['NeedWise 登場','把同一段對話丟進 NeedWise，幾秒後列出缺漏欄位和矛盾（附原文依據），以及優先追問。跟企業剛剛填的那張對照。','體驗站電腦'],['換企業當客戶','企業用手機回覆追問，看案件即時更新，最後產出報價單和會後報告。','手機＋電腦']];
-const CHAT=[['c','你好～想問一下運費'],['c','我們有一批貨要出'],['c','[貼圖]'],['c','大概 15 箱吧'],['s','好的，請問目的地是？'],['c','越南胡志明'],['c','欸等等 好像是 20 箱 我再問倉庫'],['c','對了要 DDP 喔'],['c','[語音訊息 0:42]'],['c','老闆說先報到港就好'],['c','箱子大概 50x40x30？'],['c','下週要出得了嗎','late'],['c','你們中午有吃嗎哈哈','late']];
+const STEPS=[['第一次對話：模板分析','把第一次對話（紙本那段）帶入物流模板，展示文字分析：14 個欄位、矛盾和缺漏附原文、依優先順序排好的追問。','體驗站電腦'],['一鍵發出追問','業務按下發送，追問直接出現在 LINE 群組。','組員扮演業務'],['第二次：LINE 回覆','客戶在群組回覆：20 箱、50×40×30 公分、12 公斤、沒有電池。','組員扮演客戶'],['案件更新','NeedWise 接續原案件，用程式算出 1.20 CBM、240 kg，建議併櫃，產出報價單和會後報告。','體驗站電腦']];
+const CHAT=[['n','NeedWise：追問 1｜貨物有沒有電池、油品、化學品或液體？'],['n','追問 2｜件數是 20 箱還是 25 箱？'],['n','追問 3｜DDP 要送到門，還是只算到洛杉磯港？'],['n','追問 4｜每件的長、寬、高大約多少公分？'],['n','追問 5｜總毛重大約多少公斤？'],['c','20 箱，每箱 50×40×30 公分'],['c','每箱 12 公斤，沒有電池'],['c','DDP 送到門'],['n','已更新案件：1.20 CBM・240 kg・建議併櫃']];
+const PAP=[['LINE 對話（第一次）','「大概 20 箱」「貨物應該沒什麼特別的」「下個月初到」'],['Email 詢價','「箱數再確認一下，應該是 25 箱」「條件是 DDP」'],['會議筆記','「報價算到洛杉磯港就好」「包裝還在確認」'],['業務自己的便條','「啟運港？毛重？要再問」'],['LINE 對話（第二次追問）','業務追問、客戶零散回覆，夾雜閒聊和貼圖']];
+$('papers').innerHTML=PAP.map(p=>`<div class="pp"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+const CMP=[['資料怎麼進去','LINE 要一張張截圖、Email 和文件要另外貼','LINE 群組、會議錄音直接接，自動轉逐字稿'],['每次問','答案會浮動，這次 20 箱、下次 25 箱','同一套標準：對照 14 個必問欄位'],['缺什麼','要自己找，漏掉什麼沒人知道','逐欄標出矛盾和缺漏，附原文'],['下一步','要自己想、自己算','排好追問一鍵發給客戶，材積重量由程式算'],['客戶補資料後','要全部重新貼一次','接續同一個案件，自動重新分析']];
+$('cmp').innerHTML=CMP.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td><b>✓</b> ${r[2]}</td></tr>`).join('');
 $('chat').innerHTML=CHAT.map(m=>`<div class="m ${m[0]}">${m[1]}</div>`).join('');
 $('steps').innerHTML=STEPS.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><div class="who">使用：${s[2]}</div></div>`).join('');
 

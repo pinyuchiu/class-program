@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NeedWise 擺攤設計</title>
-<meta name="claude:search" content="NeedWise 產品展示擺攤的小組討論文件，用卡片和圖解整理產品核心、敘事主軸、18 分鐘流程、體驗設計、攤位配置圖、角色分工、風險備案與準備清單。最後列出討論當天要決定的問題，並附建議答案。類似活動企劃書或展場規劃簡報。">
+<meta name="claude:search" content="NeedWise 產品展示擺攤的小組討論文件，用卡片和圖解整理產品核心、敘事主軸、六個亮點、18 分鐘流程、體驗設計和攤位配置圖。體驗區有一個手機群組訊息轟炸的示意。類似活動企劃書或展場規劃簡報。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +62,15 @@ p{margin:0 0 10px}
 .tl .row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
 .tl .t{font-weight:900;color:var(--tl);white-space:nowrap}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.exp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.exp .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+#exp .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.phone{background:#8fb0c9;border:8px solid #1b2422;border-radius:28px;overflow:hidden;height:440px;position:relative}
+.ph-top{background:#1b2422;color:#fff;font-size:13px;padding:6px 12px 10px;text-align:center}
+#chat{display:flex;flex-direction:column;gap:6px;padding:10px}
+.m{max-width:80%;font-size:13px;line-height:1.35;padding:6px 10px;border-radius:14px;background:#fff;color:#14201d;align-self:flex-start}
+.m.s{background:#8de055;align-self:flex-end}
+@media(max-width:700px){.exp .steps,#exp .grid3{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:minmax(0,1fr)}.phone{max-width:300px;margin:0 auto;height:400px}}
 .steps .card{counter-increment:s}
 .steps h3::before{content:"第" counter(s) "階段｜";color:var(--tl)}
 .who{font-size:13px;color:var(--mut);margin-top:6px}
@@ -94,15 +103,15 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 
 <header class="band hero"><div class="in">
 <h1>NeedWise 擺攤展示設計</h1>
-<p class="lead">小組討論用。這份文件先把產品和擺攤的方向整理好，討論當天請大家確認方向，並決定標了 <span class="decide">待決定</span> 的項目。</p>
+<p class="lead">小組討論用。這份文件先把產品和擺攤的方向整理好，討論當天請大家先確認這個流程，標了 <span class="decide">待決定</span> 的地方一起決定。</p>
 <div class="facts">
 <div><b>18 分鐘</b><span>一輪，含轉場</span></div>
-<div><b>5 + 13</b><span>介紹 5 分鐘，其餘是體驗與交流</span></div>
+<div><b>10 + 8</b><span>簡報 10 分鐘，體驗站 8 分鐘</span></div>
 <div><b>2–3 家企業</b><span>同一輪同時在攤位上</span></div>
 <div><b>6 人</b><span>全員在攤位</span></div>
 <div><b>4 張桌子</b><span>120 × 45 cm，可自由排</span></div>
 </div>
-<nav class="nav"><a href="#product">產品核心</a><a href="#story">敘事主軸</a><a href="#highlights">亮點取捨</a><a href="#flow">18 分鐘流程</a><a href="#exp">體驗設計</a><a href="#booth">攤位配置</a><a href="#roles">分工</a><a href="#risk">風險備案</a><a href="#todo">準備清單</a><a href="#decide">當天要決定</a></nav>
+<nav class="nav"><a href="#product">產品核心</a><a href="#story">敘事主軸</a><a href="#highlights">亮點取捨</a><a href="#flow">18 分鐘流程</a><a href="#exp">體驗設計</a><a href="#booth">攤位配置</a></nav>
 </div></header>
 
 <section class="band" id="product"><div class="in">
@@ -138,23 +147,27 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div></section>
 
 <section class="band" id="highlights"><div class="in">
-<h2>六個亮點：不是每個都要 Demo</h2>
-<p class="lead">現場只有 13 分鐘，Demo 只放最有感的三個。其他亮點留到交流時，看企業問什麼再講。</p>
+<h2>六個亮點：前五個是產品本身，第六個是導入服務</h2>
+<p class="lead">體驗站只有 7 分鐘，Demo 只放最有感的三個。其他亮點在簡報帶過，或交流時看企業問什麼再講。</p>
 <div class="hl" id="hl"></div>
 </div></section>
 
 <section class="band alt" id="flow"><div class="in">
-<h2>18 分鐘流程：講 5 分鐘，其餘交給企業</h2>
-<p class="lead">後面 13 分鐘不用硬切。企業有興趣，就邊操作邊聊。</p>
+<h2>18 分鐘流程：簡報 10 分鐘，體驗站 8 分鐘</h2>
+<p class="lead">不再做統一 Demo。Demo 直接放在體驗站，企業看完馬上自己動手，有問題就邊操作邊聊。</p>
 <div class="run" id="run"></div>
 <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="band" id="exp"><div class="in">
-<h2>體驗設計：「這筆需求，可以開始執行了嗎？」</h2>
-<p class="lead">讓企業自己先判斷，再看 NeedWise 怎麼判斷。重點是讓企業動手，不是組員代替操作。</p>
+<h2>體驗設計：先讓企業被訊息淹沒，再讓 NeedWise 救場</h2>
+<p class="lead">光看一段整理好的對話，感受不到痛。要讓企業親自當一次業務：手機一直跳訊息，同時要填報價單。被煩到之後再看 NeedWise，對比才會強烈。</p>
+<div class="exp">
+<div class="phone" aria-label="LINE 群組訊息示意"><div class="ph-top">客戶群組（23 則未讀）</div><div id="chat"></div></div>
 <div class="steps" id="steps"></div>
+</div>
 <div class="grid3" style="margin-top:18px">
+<div class="card" style="grid-column:1/-1"><span class="decide">待決定</span> 訊息轟炸要用哪種做法：A. 做一個會自動跳訊息的網頁（最穩，可以控制節奏）；B. 組員用另一支手機在真的 LINE 群組連續傳（最真實，但要有人負責傳）。<div class="rec"><b>建議：</b>A。每輪都一樣，引導員也能專心陪企業。</div></div>
 <div class="card"><h3>標準體驗</h3><p>用預設案例快速走完核心功能。大部分企業走這條路線。</p></div>
 <div class="card"><h3>自由體驗</h3><p>企業自己輸入需求，測試產品能力。</p></div>
 <div class="card"><h3>跨產業交流</h3><p>不是物流業的企業，用另一組跨產業案例，討論換模板後怎麼用。</p></div>
@@ -162,7 +175,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div></section>
 
 <section class="band alt" id="booth"><div class="in">
-<h2>攤位配置：一個主展示區、兩個體驗站</h2>
+<h2>攤位配置：一個簡報區、兩個體驗站</h2>
 <p class="lead">同時有 2–3 家企業，兩個體驗站讓每家都有專人陪著操作，不用跟別家同步進度。</p>
 <div class="plan">
 <div class="fig"><svg viewBox="0 0 520 380" role="img" aria-label="攤位俯視圖">
@@ -173,7 +186,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <rect x="262" y="66" width="148" height="56" rx="4" fill="var(--tlsoft)" stroke="var(--tl)" stroke-width="2"/>
 <rect x="214" y="72" width="92" height="22" rx="4" fill="var(--ink)"/>
 <text x="260" y="88" text-anchor="middle" font-size="12" fill="var(--bg)">主螢幕</text>
-<text x="260" y="114" text-anchor="middle" font-size="13" fill="var(--ink)">A 主展示區・桌 1＋2</text>
+<text x="260" y="114" text-anchor="middle" font-size="13" fill="var(--ink)">A 簡報區・桌 1＋2</text>
 <rect x="30" y="150" width="56" height="148" rx="4" fill="var(--bg)" stroke="var(--tl)" stroke-width="2"/>
 <rect x="42" y="166" width="32" height="22" rx="3" fill="var(--mut)"/>
 <text x="58" y="224" text-anchor="middle" font-size="13" fill="var(--ink)">B</text>
@@ -191,36 +204,11 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </svg>
 <p class="note" style="margin:6px 4px 0">示意圖，非實際比例。要依教室走道和插座位置調整，空間不夠時可改成 L 型。</p></div>
 <div class="zones">
-<div class="card zone"><b>A｜主展示區</b><p>主螢幕播簡報，做統一 Demo。前 8 分鐘大家都在這裡。</p></div>
-<div class="card zone"><b>B、C｜體驗站</b><p>各一台電腦加一支手機（給 LINE 體驗），放情境卡。一家企業一站，引導員陪著操作，交流也在這裡進行。</p></div>
+<div class="card zone"><b>A｜簡報區</b><p>主螢幕播簡報和介紹影片。前 10 分鐘大家都在這裡。</p></div>
+<div class="card zone"><b>B、C｜體驗站</b><p>各一台電腦、一支跳訊息用的手機、紙本報價單和計時器。一家企業一站，引導員在這裡 Demo、陪企業操作，交流也在這裡進行。</p></div>
 <div class="card zone"><span class="decide">待決定</span><p style="margin-top:6px">ChatGPT 原本的版本是一個體驗區加一個交流區。改成兩個體驗站的原因：企業通常邊操作邊問，交流不需要另外一張桌子。</p></div>
 </div>
 </div>
-</div></section>
-
-<section class="band" id="roles"><div class="in">
-<h2>現場分工：6 個角色，6 個人</h2>
-<p class="lead">照現場需要的角色分，不照開發時的分工。名字當天填。</p>
-<div class="scroll"><table class="stack"><thead><tr><th>角色</th><th>前 8 分鐘</th><th>後 10 分鐘</th><th>負責人</th></tr></thead><tbody id="rt"></tbody></table></div>
-<p class="note" style="margin-top:10px">報到桌接待（2 人）在各組時段以外，另外排班。</p>
-</div></section>
-
-<section class="band alt" id="risk"><div class="in">
-<h2>風險與備案：NeedWise 特有的五個坑</h2>
-<p class="lead">這些是我們產品才會遇到的問題，要先想好怎麼處理。</p>
-<div class="grid2" id="risks"></div>
-</div></section>
-
-<section class="band" id="todo"><div class="in">
-<h2>準備清單 <span class="prog" id="pg"></span></h2>
-<p class="lead">勾選只會存在你自己的瀏覽器，不會同步給別人。</p>
-<div class="cl" id="cl"></div>
-</div></section>
-
-<section class="band alt" id="decide"><div class="in">
-<h2>討論當天要決定的 7 件事</h2>
-<p class="lead">照順序討論：先定策略，再定內容和流程，最後才分工做物料。每題都附了建議，可以直接拿來討論。</p>
-<div class="q" id="qs"></div>
 </div></section>
 
 <script>
@@ -233,37 +221,24 @@ const HL=[
 ['從分析到行動的完整閉環','發現缺漏 → 生成追問 → 取得客戶回覆 → 重新分析 → 更新狀態。整個循環都在案件裡完成。',5,5,1],
 ['融入企業既有的工作方式','LINE 群組記錄、結果私訊、會議錄音、文字與文件，後續對話接續原案件。不用改變溝通習慣。',5,4,1],
 ['跨產業延展的底層架構','產業規則、追問分類、Prompt 都已經移到模板。但其他產業還要建規則和驗證，不能說所有產業都適用。',4,5,2],
-['考量企業導入的技術架構','雲端／地端部署、模型備援、權限、分析佇列、自動化測試。主管和 IT 人員會想問。',3,5,3]];
-const U={1:['Demo 主秀','u1'],2:['交流時講','u2'],3:['被問到再講','u3']};
+['顧問協助建立邏輯包','企業的 SOP 和判斷規則不一定能自己整理成模板。我們可以派顧問到企業，協助把業務邏輯整理成產業邏輯包。這是導入服務，不是現成的產品功能，講的時候要說清楚。',3,5,2]];
+const U={1:['體驗站 Demo','u1'],2:['簡報＋交流時講','u2'],3:['被問到再講','u3']};
 $('hl').innerHTML=HL.map((h,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p><div class="stars">展示價值 <i>${st(h[2])}</i>　商業價值 <i>${st(h[3])}</i></div><span class="use ${U[h[4]][1]}">${U[h[4]][0]}</span></div>`).join('');
 
-const RUN=[[0,5,'團隊與產品介紹','#0e7c6b'],[5,8,'統一 Demo','#159a85'],[8,13,'企業動手體驗','#d08a00'],[13,17,'交流與 Q&A','#b0591f'],[17,18,'收尾','#5b6b67']];
+const RUN=[[0,10,'簡報：團隊與產品介紹','#0e7c6b'],[10,17,'體驗站：感受痛點 → Demo → 動手 → 交流','#d08a00'],[17,18,'收尾','#5b6b67']];
 $('run').innerHTML=RUN.map(r=>`<div style="flex:${r[1]-r[0]};background:${r[3]}">${r[2]}<small>${r[0]}–${r[1]} 分</small></div>`).join('');
-const TL=[['00–05','團隊與產品介紹','組員是誰、痛點、NeedWise 怎麼解決（敘事主軸）。制式但要短。'],['05–08','統一 Demo','在主螢幕走一遍完整情境：丟進一段有矛盾的對話 → 抓出缺漏和矛盾 → 追問 → 結果。最好用預先跑好的案件，不要現場等 AI。'],['08–13','企業動手體驗','企業分到 B、C 體驗站，照情境卡操作。'],['13–17','交流與 Q&A','談企業自己的應用情境、技術問題，收集回饋。'],['17–18','收尾','給 QR Code 和一頁簡介，重置展示環境。']];
+const TL=[['00–10','簡報','組員介紹（規定的前 5 分鐘內完成），接著講痛點、NeedWise 怎麼解決、六個亮點。全程用同一條敘事主軸。'],['10–12','體驗站：訊息轟炸','企業分到 B、C 站，先親身感受一堆訊息的煩人感（見下方體驗設計）。'],['12–14','體驗站：NeedWise 登場','同一段對話交給 NeedWise，引導員現場 Demo。'],['14–17','體驗站：動手與交流','企業扮演客戶補資訊，看案件更新；邊操作邊聊企業自己的情境。'],['17–18','收尾','給 QR Code 和一頁簡介，重置展示環境。']];
 $('tl').innerHTML=TL.map(t=>`<div class="row"><span class="t">${t[0]}</span><div><b>${t[1]}</b>　${t[2]}</div></div>`).join('');
 
-const STEPS=[['需求情境卡','把一段有缺漏和矛盾的客戶對話印成卡片，請企業先想：這樣可以報價了嗎？','實體卡片'],['AI 判斷','同一段需求交給 NeedWise，看它抓出的矛盾、原文依據、缺漏欄位和優先追問。','體驗站電腦'],['需求推進','請企業扮演客戶，用文字或 LINE 補充資訊，看案件即時更新。','手機＋LINE'],['成果展示','看補完後的案件、會後報告和報價單，就是實際產出。','體驗站電腦']];
+const STEPS=[['訊息轟炸（約 90 秒）','體驗站手機上的假 LINE 群組開始連續跳訊息：客戶分好幾次講、中途改口、丟貼圖、插入不相關的閒聊，還有「對了」補充。','手機＋計時器'],['限時填報價單','同時給企業一張紙本報價單，要他們在訊息跳完前填好件數、材積、貿易條件、目的地、交期。大多數人會漏，或沒發現前後矛盾。','紙本報價單'],['NeedWise 登場','把同一段對話丟進 NeedWise，幾秒後列出缺漏欄位和矛盾（附原文依據），以及優先追問。跟企業剛剛填的那張對照。','體驗站電腦'],['換企業當客戶','企業用手機回覆追問，看案件即時更新，最後產出報價單和會後報告。','手機＋電腦']];
+const CHAT=[['c','你好～想問一下運費'],['c','我們有一批貨要出'],['c','[貼圖]'],['c','大概 15 箱吧'],['s','好的，請問目的地是？'],['c','越南胡志明'],['c','欸等等 好像是 20 箱 我再問倉庫'],['c','對了要 DDP 喔'],['c','[語音訊息 0:42]'],['c','老闆說先報到港就好'],['c','箱子大概 50x40x30？'],['c','下週要出得了嗎','late'],['c','你們中午有吃嗎哈哈','late']];
+$('chat').innerHTML=CHAT.map(m=>`<div class="m ${m[0]}">${m[1]}</div>`).join('');
 $('steps').innerHTML=STEPS.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><div class="who">使用：${s[2]}</div></div>`).join('');
 
 const ppl=[[180,180],[260,170],[340,180],[210,240],[310,240],[260,280]];
 $('ppl').innerHTML=ppl.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11"/><rect x="${p[0]-12}" y="${p[1]+14}" width="24" height="22" rx="8"/>`).join('');
 
-const ROLES=[['主講人','前 5 分鐘介紹，控時間','跳到交流，幫忙談商業價值'],['Demo 展示員','操作主螢幕 Demo','重置展示環境，支援體驗站'],['體驗引導員 B','協助進場、發情境卡','帶 B 站企業操作'],['體驗引導員 C','協助進場、發情境卡','帶 C 站企業操作'],['商業交流','觀察企業反應','談應用情境、收集回饋表單'],['技術支援','監看系統、API 狀態','回答技術和導入問題，處理故障']];
-$('rt').innerHTML=ROLES.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="decide">待決定</span></td></tr>`).join('');
 
-const RISK=[['AI 分析要等','轉錄加分析可能要幾十秒到幾分鐘，13 分鐘裡等不起。','Demo 用預先跑好的案件；體驗用文字輸入，不現場錄長音檔。'],['現場很吵','三組同時講話，現場錄音辨識會很差。','預先錄好一段乾淨的對話音檔，現場只示範上傳。'],['LINE 展示要重置','每一輪都要乾淨的群組和案件。','準備 3–4 個展示群組輪流用，每輪結束由 Demo 展示員重置。'],['API 額度和網路','多人同時操作可能撞到免費額度上限，學校網路也不穩。','準備付費金鑰或備用金鑰、手機熱點，加一支完整的錄影備案。'],['企業不是物流業','物流案例可能讓其他產業覺得跟自己無關。','準備一組跨產業模板案例，交流時切換，並誠實說明還需要建規則。']];
-$('risks').innerHTML=RISK.map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p><div class="rec"><b>備案：</b>${r[2]}</div></div>`).join('');
-
-const CL=[['產品與技術',['確認展示版本並凍結','建立展示專用帳號','準備 3 組以上模擬案例（含跨產業 1 組）','預先跑好 Demo 用案件','準備 LINE 展示群組','測試兩站同時操作','確認 API 額度與備用金鑰','錄製備案影片和截圖','寫好每輪重置步驟']],['簡報與內容',['5 分鐘簡報','組員介紹','介紹講稿','Demo 操作腳本','情境卡（印實體）','商業與技術 Q&A 清單']],['視覺與文宣',['Logo 與主視覺海報','一頁簡介 One-pager','體驗 QR Code','團隊聯絡資訊','企業回饋表單']],['設備與場地',['確認攤位範圍與插座位置','確認是否有螢幕或投影','主展示電腦＋外接螢幕','體驗站電腦 ×2、手機 ×2','延長線、充電器、轉接頭','手機熱點']],['人員與流程',['確認 6 個角色負責人','安排 2 位報到桌接待','完整 18 分鐘彩排','模擬多家企業同時提問','模擬系統故障']]];
-let saved={};try{saved=JSON.parse(localStorage.getItem('nw-booth-cl')||'{}')}catch(e){}
-$('cl').innerHTML=CL.map((g,gi)=>`<div class="card"><h3>${g[0]}</h3>${g[1].map((t,ti)=>{const id='c'+gi+'-'+ti;return `<label><input type="checkbox" id="${id}" ${saved[id]?'checked':''}>${t}</label>`}).join('')}</div>`).join('');
-const tot=CL.reduce((a,g)=>a+g[1].length,0);
-const upd=()=>{const n=document.querySelectorAll('#cl input:checked').length;$('pg').textContent=n+' / '+tot};
-$('cl').addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('nw-booth-cl',JSON.stringify(saved))}catch(x){}upd()});
-upd();
-
-const QS=[['展示策略：企業離開時要記住什麼？','定一句話，簡報、海報、Demo 都對齊它。','「缺什麼、哪裡矛盾、要追問什麼，都幫你整理好。」'],['展示內容：Demo 秀哪幾個亮點？','六個亮點只挑三個主秀。','02 AI＋規則、03 完整閉環、04 融入 LINE；01 和 05 留到交流時講。'],['體驗流程：用哪個情境案例？要不要做實體情境卡？','案例要有明顯的缺漏和矛盾，一眼看得懂。','用 README 的範例（兩種箱數、DDP 和只到港的矛盾），印成卡片。'],['現場要不要錄音、要不要展示 LINE？','錄音會受噪音和等待時間影響，LINE 需要重置。','錄音只示範上傳預錄檔；LINE 要展示，它最有感。'],['攤位配置：一個體驗區，還是兩個體驗站？','看同時有幾家企業、教室空間多大。','兩個體驗站，交流在站上進行。'],['角色分工：誰負責哪個角色？','6 個角色、6 個人，再排報到桌時段。','主講和 Demo 交給最熟產品的人，技術支援交給後端。'],['物料和期限：誰做什麼、什麼時候完成、哪天彩排？','先定前面六題才開始做物料。','當天就排好彩排日期，至少完整跑兩次 18 分鐘。']];
-$('qs').innerHTML=QS.map((q,i)=>`<div class="card"><h3>${i+1}. ${q[0]}</h3><p class="tag">${q[1]}</p><div class="rec"><b>建議：</b>${q[2]}</div></div>`).join('');
 }
 </script>
 </body>

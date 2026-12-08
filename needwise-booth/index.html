@@ -84,6 +84,11 @@ p{margin:0 0 10px}
 .cmp td b{color:var(--tl)}
 .loop{margin-top:10px;border:2px dashed var(--tl);border-radius:16px;padding:14px;display:grid;gap:4px;justify-items:center;background:var(--tlsoft)}
 .loop b{color:var(--tl);font-size:18px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.tech div{background:var(--card);border-radius:12px;padding:12px 14px}
+.tech b{color:var(--tl)}
+.tech ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.tech li{margin-bottom:4px}
 .layers{display:grid;gap:6px;margin:12px 0}
 .ly{border-radius:10px;padding:10px 14px;display:grid;gap:2px}
 .ly span{font-size:14px}
@@ -182,6 +187,9 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div>
 <div class="stars">展示價值 <i>★★★★☆</i>　商業價值 <i>★★★★★</i></div><span class="use u2">簡報＋交流時講</span>
 <p class="note" style="margin-top:8px">其他產業還要建規則和驗證，不能說所有產業都已經適用。顧問是導入服務，不是現成的產品功能。</p></div>
+<div class="card" style="margin-top:14px" id="tech"><h3>技術與資安：給企業主管和 IT 人員看的</h3>
+<p class="tag">被問到「AI 可不可靠」「資料安不安全」時，用這張回答。</p>
+<div class="tech" id="techg"></div></div>
 </div></section>
 
 <section class="band alt" id="flow"><div class="in">
@@ -254,10 +262,12 @@ const $=id=>document.getElementById(id);
 const st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const HL=[
 ['將企業 SOP 轉化為 AI 的判斷標準','要企業自己從頭建規則，成本太高。所以第一次導入時，由我們的顧問到企業，把 SOP 整理成模板和公司規則；之後企業可以在模板管理裡自己新增欄位、調整完成條件和追問，不用每次都找我們。AI 配合企業的標準，而不是企業配合 AI。',5,5,2],
-['不只是生成式 AI，而是 AI 加規則引擎','程式驗證 AI 輸出、檢查矛盾、核對原文，材積和重量交給程式算。每次問都是同一套標準。',5,5,1],
+['不只是生成式 AI，而是 AI 加規則引擎','程式驗證 AI 輸出、檢查矛盾、核對原文，材積和重量交給程式算。每次問都是同一套標準。技術與資安細節見下方。',5,5,1],
 ['從分析到行動的完整閉環','發現缺漏 → 生成追問 → 取得客戶回覆 → 重新分析 → 更新狀態。整個循環都在案件裡完成。',5,5,1],
 ['融入企業既有的工作方式','LINE 群組記錄、結果私訊、會議錄音、文字與文件，後續對話接續原案件。不用改變溝通習慣。',5,4,1]];
+const TECH=[['AI 輸出由程式把關',['AI 擷取的每個欄位都要對得上對話原文，對不上就不採用','矛盾檢查、材積和計費重由程式計算，不讓 AI 估','判斷規則寫在模板裡，換產業只換模板','83 筆評測資料，每次改版都跑評測，命中數低於基準就擋下']],['穩定不中斷',['多模型備援：Gemini → 備用 Gemini → OpenAI → Groq','同一家 AI 可設多把金鑰，額度用完自動換下一把','分析排隊處理，失敗自動重試','錄音自動分段，長會議也能轉']],['資料可以不出公司',['雲端或地端兩種部署','地端模式只呼叫公司自架的 AI 和語音模型（例如 Ollama、vLLM），雲端金鑰一律不用','用 Docker 部署，資料庫可用 Postgres']],['帳號與資安',['LINE 或 Google 登入，案件只有成員看得到，邀請連結 7 天失效','登出後舊的登入憑證立即失效','AI 金鑰加密存放、只顯示末四碼、限制嘗試次數','全站安全標頭（CSP、防嵌入等），LINE 訊息驗證簽章','每個操作都有紀錄，可追溯誰改了什麼','定期掃描套件漏洞，每次改版自動跑測試']]];
 const U={1:['體驗站展示','u1'],2:['簡報＋交流時講','u2'],3:['被問到再講','u3']};
+$('techg').innerHTML=TECH.map(t=>`<div><b>${t[0]}</b><ul>${t[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('hl').innerHTML=HL.map((h,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p><div class="stars">展示價值 <i>${st(h[2])}</i>　商業價值 <i>${st(h[3])}</i></div><span class="use ${U[h[4]][1]}">${U[h[4]][0]}</span></div>`).join('');
 
 const RUN=[[0,10,'簡報：團隊、產品、影片','#0e7c6b'],[10,12,'痛點＋差別','#b0591f'],[12,17,'實際使用：模板分析＋LINE 追問','#d08a00'],[17,18,'收尾','#5b6b67']];

@@ -90,6 +90,10 @@ p{margin:0 0 10px}
 .tech b{color:var(--tl)}
 .tech ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .tech li{margin-bottom:4px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tgrid h3{color:var(--tl)}
+.tgrid ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.tgrid li{margin-bottom:6px}
 .tc{margin-top:14px}
 .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
 .four>div{background:var(--card);border-radius:12px;padding:12px 14px}
@@ -199,51 +203,34 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div></section>
 
 <section class="band alt" id="techsec"><div class="in">
-<h2>技術核心：AI 負責讀，程式負責驗</h2>
-<p class="lead">亮點講「我們能做什麼」，這裡講「我們怎麼做到的」。每個技術都用同一個順序講：問題 → 設計決策 → 機制 → 證據。</p>
-
-<div class="card tc"><h3>技術一｜讓 AI 不亂講的分析管線</h3>
-<div class="four">
-<div><span class="k">問題</span><p>LLM 會編造客戶沒說過的話，會把「大概 20 箱」當成確定，還會自己在 20 箱和 25 箱之間挑一個。</p></div>
-<div><span class="k">設計決策</span><p>AI 只負責讀懂，判斷交給程式。AI 的輸出被當成草稿，要通過程式檢查才算數。</p></div>
+<h2>技術核心：我們是怎麼做的</h2>
+<p class="lead">被問到「AI 可不可靠」「資料安不安全」「會不會當機」時，用這一節回答。</p>
+<div class="tgrid">
+<div class="card"><h3>AI 輸出由程式把關</h3><ul>
+<li>AI 擷取的欄位要附上對話原文；找不到原文的會被標出來，提醒人工確認</li>
+<li>原文有「大概、應該、還在確認」，就不能算已確認</li>
+<li>同一欄位出現兩個數字（20 箱、25 箱），強制列為矛盾，不讓 AI 自己挑</li>
+<li>矛盾檢查、材積和計費重由程式計算，不讓 AI 估；報價金額由業務填</li>
+<li>判斷規則寫在模板裡，換產業只換模板</li>
+<li>有一套評測資料集，每次改版都跑評測，命中數低於基準就擋下</li></ul></div>
+<div class="card"><h3>穩定不中斷</h3><ul>
+<li>多模型備援：Gemini → 備用 Gemini → OpenAI → Groq</li>
+<li>同一家 AI 可設多把金鑰，額度用完自動換下一把</li>
+<li>分析排隊處理，失敗自動重試</li>
+<li>錄音自動分段，長會議也能轉</li>
+<li>每次改版自動跑檢查：程式風格、單元測試、規則評測、Docker 建置、瀏覽器端對端測試</li></ul></div>
+<div class="card"><h3>資料可以不出公司</h3><ul>
+<li>雲端或地端兩種部署</li>
+<li>地端模式只呼叫公司自架的 AI 和語音模型（例如 Ollama、vLLM），雲端金鑰一律不用</li>
+<li>用 Docker 部署，資料庫可用 Postgres</li></ul></div>
+<div class="card"><h3>帳號與資安</h3><ul>
+<li>LINE 或 Google 登入，案件只有成員看得到，邀請連結 7 天失效</li>
+<li>登出後舊的登入憑證立即失效</li>
+<li>AI 金鑰加密存放、只顯示末四碼、限制嘗試次數</li>
+<li>全站安全標頭（CSP、防嵌入等），LINE 訊息驗證簽章</li>
+<li>每個操作都有紀錄，可追溯誰改了什麼</li>
+<li>套件做過漏洞掃描並升級；匯出 Excel 防公式注入、讀 Word 附件防惡意 XML</li></ul></div>
 </div>
-<span class="k">機制：AI 回答後要過的五道關卡</span>
-<ol class="gates">
-<li><b>格式檢查</b>每個欄位只能是五種狀態之一（已確認、提及未確認、未討論、矛盾、不適用），欄位不能缺也不能重複，不符合就退回重做。</li>
-<li><b>原文比對</b>AI 說客戶講了什麼，程式就去逐字稿找那句話。找不到就降級成「提及未確認」，並標記請人工核對；矛盾至少要有兩句原文佐證。</li>
-<li><b>語氣檢查</b>原文有「大概、應該、還在確認」，就算 AI 說已確認，程式也會改成未確認，並寫明原因。</li>
-<li><b>不替客戶做決定</b>同一欄位出現兩個數字（20 箱、25 箱），強制列為矛盾，交給業務追問。</li>
-<li><b>數字由程式算</b>材積、計費重、建議櫃型由程式計算；報價金額由業務填，AI 不定價。</li>
-</ol>
-<div class="four">
-<div><span class="k">證據</span><p>有一套評測資料集，每次改版都會自動跑規則評測，命中數低於基準就不能合併。</p></div>
-<div><span class="k">一句話講法</span><p class="say">「AI 說的每一句都要在原文找得到，找不到就降級，交給人確認。」</p></div>
-</div></div>
-
-<div class="card tc"><h3>技術二｜模板驅動的分析引擎</h3>
-<div class="four">
-<div><span class="k">問題</span><p>判斷規則如果寫死在程式裡，每換一個產業、每多一家客戶，都要工程師改程式。</p></div>
-<div><span class="k">設計決策</span><p>引擎只提供通用機制，產業知識全部寫在模板裡。這就是三層架構的底層做法。</p></div>
-</div>
-<span class="k">機制：一份模板定義了什麼</span>
-<ul class="tpl">
-<li><b>欄位</b>每個欄位的完成條件、缺了會有什麼風險、預設追問</li>
-<li><b>條件欄位</b>例如海運才要問整櫃還是併櫃</li>
-<li><b>追問順序</b>物流是：能否承運 → 報價方式 → 計價資料 → 地點 → 時程</li>
-<li><b>規則區塊</b>同義詞、矛盾檢查、試算、品項風險（提到電池就要求 MSDS）、給 AI 的產業提示、語音專有名詞</li>
-</ul>
-<div class="four">
-<div><span class="k">證據</span><p>除了物流，已經有科技業 RFQ 模板（20 個欄位），是一份獨立的模板檔，不是另寫一套程式。模板可以用 Excel、CSV、JSON 匯入匯出，也能從 SOP 產生草稿。案件會鎖定建立時的模板版本，改模板不會影響舊案件。</p></div>
-<div><span class="k">一句話講法</span><p class="say">「我們做的不是物流工具，是需求分析引擎。物流只是第一份模板。」</p></div>
-</div></div>
-
-<div class="card tc"><h3>IT 人員常問（被問到再講）</h3>
-<div class="four">
-<div><span class="k">資料會不會外流</span><p>可以地端部署：只呼叫公司自架的 AI 和語音模型（例如 Ollama、vLLM），資料不出公司網路。</p></div>
-<div><span class="k">AI 掛了怎麼辦</span><p>Gemini → 備用 Gemini → OpenAI → Groq 自動切換，多把金鑰輪替，失敗自動重試。</p></div>
-<div><span class="k">資安</span><p>案件只有成員看得到；登出後舊憑證立即失效；AI 金鑰加密存放；LINE 訊息驗證簽章；全站安全標頭；完整操作紀錄。</p></div>
-<div><span class="k">品質</span><p>每次改版自動跑程式檢查、單元測試、規則評測、Docker 建置和瀏覽器端對端測試。</p></div>
-</div></div>
 </div></section>
 
 <section class="band" id="flow"><div class="in">

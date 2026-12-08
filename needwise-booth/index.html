@@ -105,6 +105,11 @@ p{margin:0 0 10px}
 .tgrid h3{color:var(--tl)}
 .tgrid ul{margin:8px 0 0;padding-left:18px;font-size:15px}
 .tgrid li{margin-bottom:6px}
+.lh{font-size:19px;margin:26px 0 8px;color:var(--tl)}
+.tt{background:var(--bg);border-radius:12px;overflow:hidden}
+.tt td:first-child{width:24%}.tt td:last-child{width:24%;color:var(--mut)}
+.pl{padding-left:20px;margin:0}
+.pl li{margin-bottom:6px}
 .tc{margin-top:14px}
 .four{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
 .four>div{background:var(--card);border-radius:12px;padding:12px 14px}
@@ -214,21 +219,20 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div></section>
 
 <section class="band alt" id="techsec"><div class="in">
-<h2>技術核心：我們是怎麼做的</h2>
-<p class="lead">被問到「AI 可不可靠」「資料安不安全」「會不會當機」時，用這一節回答。</p>
-<h3 style="font-size:20px;margin-top:8px">分析引擎怎麼運作</h3>
-<p>用公司裡的角色來比喻：<b>模板</b>是公司的 SOP 手冊，<b>AI</b> 是讀很快的新人助理，<b>程式</b>是照規矩檢查的資深主管。新人負責讀懂對話、填初稿；主管對照手冊逐條檢查，沒有根據的不放行。</p>
-<div class="pipe" id="pipe"></div>
-<p class="note">對應程式：組提示 build_prompt、AI 回答 ask_model、格式檢查 parse_model_output、原文比對 normalize_model、規則判斷 derive、試算 calculate。</p>
-<div class="tgrid" style="margin-top:18px">
-<div class="card"><h3>AI 輸出由程式把關</h3><ul>
-<li>AI 擷取的欄位要附上對話原文；找不到原文的會被標出來，提醒人工確認</li>
-<li>原文有「大概、應該、還在確認」，就不能算已確認</li>
-<li>同一欄位出現兩個數字（20 箱、25 箱），強制列為矛盾，不讓 AI 自己挑</li>
-<li>矛盾檢查、材積和計費重由程式計算，不讓 AI 估；報價金額由業務填</li>
-<li>判斷規則寫在模板裡，換產業只換模板</li>
-<li>有一套評測資料集，每次改版都跑評測，命中數低於基準就擋下</li></ul></div>
-<div class="card"><h3>穩定不中斷</h3><ul>
+<h2>技術核心：LLM 與規則引擎的混合式設計（Hybrid AI）</h2>
+<p class="lead">LLM 負責語意理解，確定性規則負責判斷與驗證。不把決策權完全交給機率性的模型。</p>
+<h3 class="lh">第一層｜輸入控制：Prompt Engineering</h3><div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>System Prompt＋Role Prompting</b></td><td>固定的系統指令，定義角色是「需求分析助理，不回覆客戶、不報價」，並規定判斷的優先順序</td><td>限制模型的行為範圍</td></tr><tr><td><b>Schema-driven Prompting</b></td><td>把模板（欄位定義、完成條件、適用條件）動態組進 Prompt，模型只能檢查模板內的欄位</td><td>輸出範圍由模板決定，不是由模型決定</td></tr><tr><td><b>Few-shot Learning</b></td><td>附上 3 組標準輸入和輸出的範例</td><td>讓模型模仿正確的判斷方式和格式</td></tr><tr><td><b>Context Injection（知識注入）</b></td><td>附上 21 條物流領域知識</td><td>補足模型缺少的產業知識</td></tr><tr><td><b>Prompt 分級</b></td><td>完整版給大模型；精簡版給 token 上限低的模型（Groq、小型地端模型）</td><td>依模型能力調整輸入量</td></tr></tbody></table></div><h3 class="lh">第二層｜輸出約束：Structured Output＋Schema Validation</h3><div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>JSON Mode</b></td><td>呼叫 API 時強制只能回 JSON（Gemini responseMimeType、OpenAI 相容 API 的 response_format）；部分模型把 temperature 設成 0.2</td><td>讓輸出能被程式解析，並降低隨機性</td></tr><tr><td><b>Schema Validation（Pydantic）</b></td><td>狀態限定 5 種列舉值、原因限定 6 種，欄位必須完整且不可重複</td><td>輸出不符合規格就視為失敗</td></tr><tr><td><b>Retry＋Fallback Chain</b></td><td>格式錯誤先重試一次，再依序切換 Gemini → 備用 Gemini → OpenAI → Groq；多把 API 金鑰輪替</td><td>單一模型失敗不影響服務</td></tr><tr><td><b>Fail-safe 設計</b></td><td>全部失敗時保留逐字稿、回報原因，不輸出不完整的結果</td><td>寧可不給，也不給錯的</td></tr></tbody></table></div><h3 class="lh">第三層｜後處理驗證：Grounding＋Rule Engine</h3><div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>Evidence Grounding（原文溯源）</b></td><td>模型引用的每句原文，經過文字正規化（Unicode NFKC、去除標點空白）後與逐字稿比對；比對不到就降級並標記人工核對</td><td>抑制幻覺（Hallucination）</td></tr><tr><td><b>確定性規則引擎</b></td><td>語氣規則（「大概、應該」不算確認）、矛盾偵測（同欄位多個數值）、條件欄位、品項風險（電池需 MSDS）</td><td>同樣的輸入，一定得到同樣的判斷</td></tr><tr><td><b>確定性計算</b></td><td>材積、計費重、櫃型由程式計算，不由模型估算</td><td>數字必須精確</td></tr><tr><td><b>Human-in-the-loop</b></td><td>不確定的欄位交給業務確認；人工修改過的欄位，之後重新分析不會被 AI 覆蓋</td><td>最終決策權在人</td></tr></tbody></table></div>
+<h3 class="lh">第四層｜可擴充性：Configuration-driven Architecture</h3>
+<ul class="pl">
+<li><b>宣告式規則（Declarative Rules）：</b>產業規則寫在模板的 rules 設定裡（同義詞、矛盾檢查、試算、追問順序），引擎只負責執行，不寫死產業邏輯。</li>
+<li><b>模板版本鎖定（Versioning）：</b>案件鎖定建立當時的模板版本，修改模板不影響舊案件。</li>
+<li><b>模型無關（Model-agnostic）：</b>雲端或地端模型都能接，只要相容 OpenAI 格式的 API。</li></ul>
+<h3 class="lh">品質驗證：Evaluation Pipeline</h3>
+<ul class="pl"><li>用評測資料集做回歸測試（Regression Test）。規則評測接進 CI，每次改版自動跑，命中數低於基準就不能合併。</li></ul>
+<div class="card key" style="margin-top:16px"><span class="tag">一句話講法</span><p style="margin:4px 0 0;font-weight:700">「我們用 Prompt Engineering 控制輸入，用 Schema Validation 約束輸出，再用確定性規則引擎驗證結果。LLM 只負責理解語意，判斷交給可預測、可驗證的程式。」</p></div>
+<p class="note" style="margin-top:10px">被問到時注意：知識是整份放進 Prompt，不是依問題檢索，沒有用 RAG；temperature 只有部分模型有設。</p>
+<h3 class="lh">IT 人員常問</h3>
+<div class="tgrid"><div class="card"><h3>穩定不中斷</h3><ul>
 <li>多模型備援：Gemini → 備用 Gemini → OpenAI → Groq</li>
 <li>同一家 AI 可設多把金鑰，額度用完自動換下一把</li>
 <li>分析排隊處理，失敗自動重試</li>
@@ -327,8 +331,6 @@ const HL=[
 ['從分析到行動的完整閉環','發現缺漏 → 生成追問 → 取得客戶回覆 → 重新分析 → 更新狀態。整個循環都在案件裡完成。',5,5,1],
 ['融入企業既有的工作方式','LINE 群組記錄、結果私訊、會議錄音、文字與文件，後續對話接續原案件。不用改變溝通習慣。',5,4,1],
 ['不會忘記追：待辦、期限與自動提醒','分析完會從對話找出「什麼時候前要給什麼」（明天、下週三、12/10），業務確認後設成期限。首頁有今日待辦和報價期限行事曆，案件依待追問 → 待回覆 → 可報價 → 已結案推進；客戶太久沒回、期限快到或逾期，會私訊負責人提醒，還附上可以直接傳給客戶的提醒句。',5,5,1]];
-const PIPE=[['模板','SOP 手冊','準備',"依模板準備好要問的欄位、完成條件，加上物流知識和範例，交給 AI。"],['AI 讀對話','新人填初稿','AI',"讀完對話，每個欄位填一個值、一個狀態，並抄下對應的原文。"],['格式檢查','主管收件','程式',"狀態只能是五種之一、欄位不能缺；格式不對就退回重做。"],['原文比對','主管查證','程式',"AI 抄的原文必須真的出現在對話裡；找不到就降級，提醒人工確認。"],['規則判斷','主管對照手冊','程式',"「大概、應該」不算確認；20／25 箱列為矛盾；提到電池要文件；海運才問整櫃。"],['試算與追問','主管下指示','程式',"材積、重量由程式算；把還沒問清楚的，依手冊的順序排成追問。"]];
-$('pipe').innerHTML=PIPE.map((p,i)=>`<div class="st ${p[2]=='AI'?'ai':p[2]=='準備'?'prep':''}"><span class="who2">${p[2]}</span><b>${i+1}. ${p[0]}</b><em>${p[1]}</em><p>${p[3]}</p></div>`).join('');
 const U={1:['體驗站展示','u1'],2:['簡報＋交流時講','u2'],3:['被問到再講','u3']};
 $('hl').innerHTML=HL.map((h,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p><div class="stars">展示價值 <i>${st(h[2])}</i>　商業價值 <i>${st(h[3])}</i></div><span class="use ${U[h[4]][1]}">${U[h[4]][0]}</span></div>`).join('');
 

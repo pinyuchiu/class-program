@@ -220,17 +220,22 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 
 <section class="band alt" id="techsec"><div class="in">
 <h2>技術核心：LLM 與規則引擎的混合式設計（Hybrid AI）</h2>
-<p class="lead">LLM 負責語意理解，確定性規則負責判斷與驗證。不把決策權完全交給機率性的模型。</p>
-<h3 class="lh">第一層｜輸入控制：Prompt Engineering</h3><div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>System Prompt＋Role Prompting</b></td><td>固定的系統指令，定義角色是「需求分析助理，不回覆客戶、不報價」，並規定判斷的優先順序</td><td>限制模型的行為範圍</td></tr><tr><td><b>Schema-driven Prompting</b></td><td>把模板（欄位定義、完成條件、適用條件）動態組進 Prompt，模型只能檢查模板內的欄位</td><td>輸出範圍由模板決定，不是由模型決定</td></tr><tr><td><b>Few-shot Learning</b></td><td>附上 3 組標準輸入和輸出的範例</td><td>讓模型模仿正確的判斷方式和格式</td></tr><tr><td><b>Context Injection（知識注入）</b></td><td>附上 21 條物流領域知識</td><td>補足模型缺少的產業知識</td></tr><tr><td><b>Prompt 分級</b></td><td>完整版給大模型；精簡版給 token 上限低的模型（Groq、小型地端模型）</td><td>依模型能力調整輸入量</td></tr></tbody></table></div><h3 class="lh">第二層｜輸出約束：Structured Output＋Schema Validation</h3><div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>JSON Mode</b></td><td>呼叫 API 時強制只能回 JSON（Gemini responseMimeType、OpenAI 相容 API 的 response_format）；部分模型把 temperature 設成 0.2</td><td>讓輸出能被程式解析，並降低隨機性</td></tr><tr><td><b>Schema Validation（Pydantic）</b></td><td>狀態限定 5 種列舉值、原因限定 6 種，欄位必須完整且不可重複</td><td>輸出不符合規格就視為失敗</td></tr><tr><td><b>Retry＋Fallback Chain</b></td><td>格式錯誤先重試一次，再依序切換 Gemini → 備用 Gemini → OpenAI → Groq；多把 API 金鑰輪替</td><td>單一模型失敗不影響服務</td></tr><tr><td><b>Fail-safe 設計</b></td><td>全部失敗時保留逐字稿、回報原因，不輸出不完整的結果</td><td>寧可不給，也不給錯的</td></tr></tbody></table></div><h3 class="lh">第三層｜後處理驗證：Grounding＋Rule Engine</h3><div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>Evidence Grounding（原文溯源）</b></td><td>模型引用的每句原文，經過文字正規化（Unicode NFKC、去除標點空白）後與逐字稿比對；比對不到就降級並標記人工核對</td><td>抑制幻覺（Hallucination）</td></tr><tr><td><b>確定性規則引擎</b></td><td>語氣規則（「大概、應該」不算確認）、矛盾偵測（同欄位多個數值）、條件欄位、品項風險（電池需 MSDS）</td><td>同樣的輸入，一定得到同樣的判斷</td></tr><tr><td><b>確定性計算</b></td><td>材積、計費重、櫃型由程式計算，不由模型估算</td><td>數字必須精確</td></tr><tr><td><b>Human-in-the-loop</b></td><td>不確定的欄位交給業務確認；人工修改過的欄位，之後重新分析不會被 AI 覆蓋</td><td>最終決策權在人</td></tr></tbody></table></div>
-<h3 class="lh">第四層｜可擴充性：Configuration-driven Architecture</h3>
+<p class="lead">LLM 負責語意理解，確定性規則負責判斷與驗證。不把決策權完全交給機率性的模型。基本功都有做，而且多做了一般 AI 產品沒做的事。</p>
+<h3 class="lh">差異化一｜後處理驗證：Grounding＋Rule Engine</h3>
+<p>AI 的回答只是初稿，要再經過我們自己的規則逐條檢查。</p>
+<div class="scroll"><table class="stack tt"><thead><tr><th>技術</th><th>做法</th><th>目的</th></tr></thead><tbody><tr><td><b>Evidence Grounding（原文溯源）</b></td><td>模型引用的每句原文，經過文字正規化（Unicode NFKC、去除標點空白）後與逐字稿比對。比對不到時不直接丟掉，而是降級成「提及未確認」並標記人工核對；矛盾至少要有兩句原文佐證。</td><td>抑制幻覺（Hallucination）；也避免業務重問客戶已經講過的事</td></tr><tr><td><b>業務情境規則</b></td><td>語氣規則：「大概、應該、還在確認」不算確認。矛盾偵測：同一欄位出現兩個數值（20 箱、25 箱）強制列為矛盾，不讓模型替客戶選。品項風險：提到電池就要求 MSDS 等文件。條件欄位：海運才問整櫃或併櫃。</td><td>把業務經驗寫成程式；規則判斷的部分每次都一樣</td></tr><tr><td><b>確定性計算</b></td><td>材積、計費重、櫃型由程式計算；報價金額由業務填，AI 不定價。</td><td>數字必須精確</td></tr><tr><td><b>Human-in-the-loop</b></td><td>不確定的欄位交給業務確認；人工修改過的欄位，之後重新分析不會被 AI 覆蓋。</td><td>最終決策權在人</td></tr></tbody></table></div>
+<h3 class="lh">差異化二｜可擴充性：Configuration-driven Architecture</h3>
 <ul class="pl">
-<li><b>宣告式規則（Declarative Rules）：</b>產業規則寫在模板的 rules 設定裡（同義詞、矛盾檢查、試算、追問順序），引擎只負責執行，不寫死產業邏輯。</li>
+<li><b>宣告式規則（Declarative Rules）：</b>產業規則寫在模板的 rules 設定裡（同義詞、矛盾檢查、試算、追問順序），引擎只負責執行，不寫死產業邏輯。換產業換模板。</li>
 <li><b>模板版本鎖定（Versioning）：</b>案件鎖定建立當時的模板版本，修改模板不影響舊案件。</li>
 <li><b>模型無關（Model-agnostic）：</b>雲端或地端模型都能接，只要相容 OpenAI 格式的 API。</li></ul>
-<h3 class="lh">品質驗證：Evaluation Pipeline</h3>
-<ul class="pl"><li>用評測資料集做回歸測試（Regression Test）。規則評測接進 CI，每次改版自動跑，命中數低於基準就不能合併。</li></ul>
-<div class="card key" style="margin-top:16px"><span class="tag">一句話講法</span><p style="margin:4px 0 0;font-weight:700">「我們用 Prompt Engineering 控制輸入，用 Schema Validation 約束輸出，再用確定性規則引擎驗證結果。LLM 只負責理解語意，判斷交給可預測、可驗證的程式。」</p></div>
-<p class="note" style="margin-top:10px">被問到時注意：知識是整份放進 Prompt，不是依問題檢索，沒有用 RAG；temperature 只有部分模型有設。</p>
+<h3 class="lh">差異化三｜品質驗證：Evaluation Pipeline</h3>
+<ul class="pl"><li>用評測資料集做回歸測試（Regression Test）。規則評測接進 CI，每次改版自動跑，命中數低於基準就不能合併。改壞了會被擋下，不會越改越爛。</li></ul>
+<h3 class="lh">基本功</h3>
+<div class="card"><p style="margin:0"><b>輸入控制（Prompt Engineering）：</b>固定的系統指令和角色、模板動態組進 Prompt、3 組範例（Few-shot）、21 條物流知識注入、依模型能力分完整版和精簡版 Prompt。</p>
+<p style="margin:10px 0 0"><b>輸出約束（Structured Output＋Schema Validation）：</b>強制 JSON 輸出、Pydantic 驗證（狀態限 5 種、欄位不可缺漏或重複）、格式錯誤先重試再換模型（Gemini → 備用 Gemini → OpenAI → Groq）、全部失敗時保留逐字稿，不會輸出格式不完整的結果。</p></div>
+<div class="card key" style="margin-top:16px"><span class="tag">一句話講法</span><p style="margin:4px 0 0;font-weight:700">「AI 只負責理解語意。它的每句話都要在原文找得到，再經過我們把業務經驗寫成的規則檢查，判斷交給可預測、可驗證的程式。」</p></div>
+<p class="note" style="margin-top:10px">被問到時注意：規則判斷每次都一樣，但 AI 那一步仍可能有差異，不要說整體結果保證每次相同；「抑制」幻覺，不是「消除」；知識是整份放進 Prompt，沒有用 RAG；temperature 只有部分模型有設。</p>
 <h3 class="lh">IT 人員常問</h3>
 <div class="tgrid"><div class="card"><h3>穩定不中斷</h3><ul>
 <li>多模型備援：Gemini → 備用 Gemini → OpenAI → Groq</li>

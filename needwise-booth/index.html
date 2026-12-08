@@ -90,6 +90,17 @@ p{margin:0 0 10px}
 .tech b{color:var(--tl)}
 .tech ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .tech li{margin-bottom:4px}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.st{background:var(--bg);border:2px solid var(--tl);border-radius:12px;padding:10px;position:relative}
+.st.ai{border-color:#d08a00}
+.st.prep{border-color:var(--mut)}
+.st b{display:block;font-size:15px}
+.st em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.st p{font-size:13px;margin:6px 0 0;line-height:1.5}
+.who2{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--tl);border-radius:99px;padding:0 8px;margin-bottom:4px}
+.ai .who2{background:#d08a00}.prep .who2{background:var(--mut)}
+@media(max-width:1000px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.pipe{grid-template-columns:minmax(0,1fr)}}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .tgrid h3{color:var(--tl)}
 .tgrid ul{margin:8px 0 0;padding-left:18px;font-size:15px}
@@ -205,7 +216,11 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <section class="band alt" id="techsec"><div class="in">
 <h2>技術核心：我們是怎麼做的</h2>
 <p class="lead">被問到「AI 可不可靠」「資料安不安全」「會不會當機」時，用這一節回答。</p>
-<div class="tgrid">
+<h3 style="font-size:20px;margin-top:8px">分析引擎怎麼運作</h3>
+<p>用公司裡的角色來比喻：<b>模板</b>是公司的 SOP 手冊，<b>AI</b> 是讀很快的新人助理，<b>程式</b>是照規矩檢查的資深主管。新人負責讀懂對話、填初稿；主管對照手冊逐條檢查，沒有根據的不放行。</p>
+<div class="pipe" id="pipe"></div>
+<p class="note">對應程式：組提示 build_prompt、AI 回答 ask_model、格式檢查 parse_model_output、原文比對 normalize_model、規則判斷 derive、試算 calculate。</p>
+<div class="tgrid" style="margin-top:18px">
 <div class="card"><h3>AI 輸出由程式把關</h3><ul>
 <li>AI 擷取的欄位要附上對話原文；找不到原文的會被標出來，提醒人工確認</li>
 <li>原文有「大概、應該、還在確認」，就不能算已確認</li>
@@ -312,6 +327,8 @@ const HL=[
 ['從分析到行動的完整閉環','發現缺漏 → 生成追問 → 取得客戶回覆 → 重新分析 → 更新狀態。整個循環都在案件裡完成。',5,5,1],
 ['融入企業既有的工作方式','LINE 群組記錄、結果私訊、會議錄音、文字與文件，後續對話接續原案件。不用改變溝通習慣。',5,4,1],
 ['不會忘記追：待辦、期限與自動提醒','分析完會從對話找出「什麼時候前要給什麼」（明天、下週三、12/10），業務確認後設成期限。首頁有今日待辦和報價期限行事曆，案件依待追問 → 待回覆 → 可報價 → 已結案推進；客戶太久沒回、期限快到或逾期，會私訊負責人提醒，還附上可以直接傳給客戶的提醒句。',5,5,1]];
+const PIPE=[['模板','SOP 手冊','準備',"依模板準備好要問的欄位、完成條件，加上物流知識和範例，交給 AI。"],['AI 讀對話','新人填初稿','AI',"讀完對話，每個欄位填一個值、一個狀態，並抄下對應的原文。"],['格式檢查','主管收件','程式',"狀態只能是五種之一、欄位不能缺；格式不對就退回重做。"],['原文比對','主管查證','程式',"AI 抄的原文必須真的出現在對話裡；找不到就降級，提醒人工確認。"],['規則判斷','主管對照手冊','程式',"「大概、應該」不算確認；20／25 箱列為矛盾；提到電池要文件；海運才問整櫃。"],['試算與追問','主管下指示','程式',"材積、重量由程式算；把還沒問清楚的，依手冊的順序排成追問。"]];
+$('pipe').innerHTML=PIPE.map((p,i)=>`<div class="st ${p[2]=='AI'?'ai':p[2]=='準備'?'prep':''}"><span class="who2">${p[2]}</span><b>${i+1}. ${p[0]}</b><em>${p[1]}</em><p>${p[3]}</p></div>`).join('');
 const U={1:['體驗站展示','u1'],2:['簡報＋交流時講','u2'],3:['被問到再講','u3']};
 $('hl').innerHTML=HL.map((h,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p><div class="stars">展示價值 <i>${st(h[2])}</i>　商業價值 <i>${st(h[3])}</i></div><span class="use ${U[h[4]][1]}">${U[h[4]][0]}</span></div>`).join('');
 

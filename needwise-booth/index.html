@@ -134,7 +134,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <p class="lead">小組討論用。這份文件先把產品和擺攤的方向整理好，討論當天請大家先確認這個流程，標了 <span class="decide">待決定</span> 的地方一起決定。</p>
 <div class="facts">
 <div><b>18 分鐘</b><span>一輪，含轉場</span></div>
-<div><b>10 + 8</b><span>簡報 10 分鐘，體驗站 8 分鐘</span></div>
+<div><b>10 + 5 + 3</b><span>簡報、體驗站、交流與收尾</span></div>
 <div><b>2–3 家企業</b><span>同一輪同時在攤位上</span></div>
 <div><b>6 人</b><span>全員在攤位</span></div>
 <div><b>4 張桌子</b><span>120 × 45 cm，可自由排</span></div>
@@ -193,14 +193,14 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 </div></section>
 
 <section class="band alt" id="flow"><div class="in">
-<h2>18 分鐘流程：簡報 10 分鐘，體驗站 8 分鐘</h2>
+<h2>18 分鐘流程：簡報 10、體驗站 5、交流 2、收尾 1</h2>
 <p class="lead">不再做統一 Demo。Demo 直接放在體驗站，企業看完馬上自己動手，有問題就邊操作邊聊。</p>
 <div class="run" id="run"></div>
 <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="band" id="exp"><div class="in">
-<h2>體驗設計：痛點、差別、實際使用，三段各講一件事</h2>
+<h2>體驗設計（10–15 分）：痛點、差別、實際使用，三段各講一件事</h2>
 <p class="lead">企業不用做任務。他們翻紙、看對照、看我們的組員演一次業務和客戶，就能理解這個產品。案例沿用介紹影片：機器零件，台灣運到洛杉磯。</p>
 
 <div class="seg"><div class="seg-h"><span class="sn">1</span><div><h3>痛點真的存在</h3><p class="tag">約 1 分鐘｜體驗站桌上</p></div></div>
@@ -211,7 +211,7 @@ th{font-size:14px;color:var(--mut);font-weight:500}
 <p>把影片的比較表和「要一張張截圖」的麻煩合成一張左右對照表。</p>
 <div class="scroll"><table class="cmp"><thead><tr><th></th><th>直接問 ChatGPT、Claude</th><th>NeedWise</th></tr></thead><tbody id="cmp"></tbody></table></div></div>
 
-<div class="seg"><div class="seg-h"><span class="sn">3</span><div><h3>實際怎麼用</h3><p class="tag">約 5 分鐘｜體驗站電腦＋兩支手機</p></div></div>
+<div class="seg"><div class="seg-h"><span class="sn">3</span><div><h3>實際怎麼用</h3><p class="tag">約 3 分鐘｜體驗站電腦＋兩支手機</p></div></div>
 <div class="exp">
 <div class="phone" aria-label="LINE 群組追問示意"><div class="ph-top">機器零件 詢價群組</div><div id="chat"></div></div>
 <div class="steps" id="steps"></div>
@@ -270,9 +270,9 @@ const U={1:['體驗站展示','u1'],2:['簡報＋交流時講','u2'],3:['被問�
 $('techg').innerHTML=TECH.map(t=>`<div><b>${t[0]}</b><ul>${t[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('hl').innerHTML=HL.map((h,i)=>`<div class="card"><span class="n">0${i+1}</span><h3>${h[0]}</h3><p>${h[1]}</p><div class="stars">展示價值 <i>${st(h[2])}</i>　商業價值 <i>${st(h[3])}</i></div><span class="use ${U[h[4]][1]}">${U[h[4]][0]}</span></div>`).join('');
 
-const RUN=[[0,10,'簡報：團隊、產品、影片','#0e7c6b'],[10,12,'痛點＋差別','#b0591f'],[12,17,'實際使用：模板分析＋LINE 追問','#d08a00'],[17,18,'收尾','#5b6b67']];
+const RUN=[[0,10,'簡報：團隊、產品、影片','#0e7c6b'],[10,15,'體驗站','#d08a00'],[15,17,'交流','#b0591f'],[17,18,'收尾','#5b6b67']];
 $('run').innerHTML=RUN.map(r=>`<div style="flex:${r[1]-r[0]};background:${r[3]}">${r[2]}<small>${r[0]}–${r[1]} 分</small></div>`).join('');
-const TL=[['00–10','簡報','組員介紹（規定的前 5 分鐘內完成），播介紹影片，講亮點和三層架構。'],['10–11','體驗站：痛點','翻桌上 5 張紙，看到同一筆需求散在各處、前後矛盾。'],['11–12','體驗站：跟 AI 的差別','看左右對照表，對照剛剛那疊紙。'],['12–17','體驗站：實際使用','第一次對話帶入模板做文字分析；第二次在 LINE 群組現場追問與回覆，組員扮演業務和客戶。邊看邊聊。'],['17–18','收尾','給 QR Code 和一頁簡介，重置展示環境。']];
+const TL=[['00–10','簡報','組員介紹（規定的前 5 分鐘內完成），播介紹影片，講亮點和三層架構。'],['10–15','體驗站','一家企業一站，依序走完三段：翻 5 張紙看痛點 → 看跟一般 AI 的對照表 → 實際使用（模板分析第一次對話，LINE 群組現場追問與回覆，組員扮演業務和客戶）。'],['15–17','交流與 Q&A','留在體驗站聊企業自己的情境，技術、資安、導入問題也在這時回答。'],['17–18','收尾','給 QR Code 和一頁簡介，重置展示環境。']];
 $('tl').innerHTML=TL.map(t=>`<div class="row"><span class="t">${t[0]}</span><div><b>${t[1]}</b>　${t[2]}</div></div>`).join('');
 
 const STEPS=[['第一次對話：模板分析','把第一次對話（紙本那段）帶入物流模板，展示文字分析：14 個欄位、矛盾和缺漏附原文、依優先順序排好的追問。','體驗站電腦'],['一鍵發出追問','業務按下發送，追問直接出現在 LINE 群組。','組員扮演業務'],['第二次：LINE 回覆','客戶在群組回覆：20 箱、50×40×30 公分、12 公斤、沒有電池。','組員扮演客戶'],['案件更新','NeedWise 接續原案件，用程式算出 1.20 CBM、240 kg，建議併櫃，產出報價單和會後報告。','體驗站電腦']];
